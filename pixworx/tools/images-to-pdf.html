@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixWorx — Images to PDF</title>
+    <meta
+      name="description"
+      content="Combine multiple images into a single PDF document. Drag to reorder pages."
+    />
+    <link rel="icon" type="image/webp" href="../assets/icons/icon.webp" />
+    <link rel="stylesheet" href="../css/main.css" />
+    <!-- ========== Google AdSense ========== -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2815942368836550"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../js/theme.js"></script>
+  </head>
+  <body>
+    <div
+      class="ad-slot ad-slot-top"
+      id="ad-slot-top"
+      role="complementary"
+      aria-label="Advertisement"
+    >
+      <span data-i18n="ad.label">Advertisement</span>
+    </div>
+    <!-- HEADER -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="../index.html" class="logo" aria-label="PixWorx Home">
+          <span class="logo-icon"
+            ><img src="../assets/icons/icon.webp" alt=""
+          /></span>
+          <span>PixWorx</span>
+        </a>
+        <nav class="nav-links" role="navigation" aria-label="Main navigation">
+          <a href="../index.html" data-i18n="nav.home">Home</a>
+          <a href="../index.html#tools" data-i18n="nav.tools">Tools</a>
+          <a href="../index.html#faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            class="lang-btn"
+            id="lang-toggle"
+            aria-label="Toggle language"
+            data-i18n="lang.toggle"
+          >
+            العربية
+          </button>
+          <button
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch to dark mode"
+            data-i18n-aria="theme.toggle.light"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="tool-page">
+      <div class="container">
+        <a href="../index.html#tools" class="back-link">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span data-i18n="pdf.back">Back to Tools</span>
+        </a>
+
+        <h1 data-i18n="pdf.title">Images to PDF</h1>
+        <p data-i18n="pdf.desc">
+          Combine multiple images into a single PDF document. Drag to reorder.
+        </p>
+
+        <div class="tool-panel">
+          <!-- Upload Zone -->
+          <div id="upload-zone-container"></div>
+
+          <!-- Page Order Preview + Reorder Grid -->
+          <div id="pdf-workspace" style="display: none">
+            <p
+              style="
+                text-align: center;
+                font-size: var(--fs-sm);
+                color: var(--text-muted);
+                margin-block-end: var(--sp-4);
+              "
+              data-i18n="pdf.reorder"
+            >
+              Drag to reorder pages
+            </p>
+            <div class="pdf-grid" id="pdf-grid"></div>
+            <div
+              style="
+                text-align: center;
+                margin-block-start: var(--sp-6);
+                display: flex;
+                gap: var(--sp-3);
+                justify-content: center;
+                flex-wrap: wrap;
+              "
+            >
+              <button
+                class="btn btn-primary btn-lg"
+                id="generate-btn"
+                data-i18n="pdf.generate"
+              >
+                Generate PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="result-section" id="result-section" style="display: none">
+            <h2 data-i18n="pdf.result.title">PDF Created!</h2>
+            <p
+              id="pdf-page-info"
+              style="
+                color: var(--text-secondary);
+                margin-block-end: var(--sp-6);
+              "
+            ></p>
+            <div class="result-actions">
+              <a
+                class="btn btn-primary"
+                id="result-download"
+                href="#"
+                download
+                data-i18n="pdf.download"
+                >Download PDF</a
+              >
+              <button
+                class="btn btn-secondary"
+                id="result-reset"
+                data-i18n="pdf.back"
+              >
+                Back to Tools
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="container">
+      <div
+        class="ad-slot ad-slot-leaderboard"
+        id="ad-slot-footer"
+        role="complementary"
+        aria-label="Advertisement"
+      >
+        <span data-i18n="ad.label">Advertisement</span>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-bottom">
+          <p data-i18n="footer.copyright">
+            © 2026 PixWorx. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/upload.js"></script>
+    <!-- jsPDF for client-side PDF generation (loaded only on this page) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../js/tools/images-to-pdf.js"></script>
+  </body>
+</html>
